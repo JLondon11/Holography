@@ -1,0 +1,26 @@
+# IEEE Transactions on Computational Imaging — evidence-aware research outline
+
+**Working title:** Fourier-Optics-Constrained Phase Refinement for Multi-Plane Computer-Generated Holography Using Acquired MRI-Derived Targets
+
+**Status:** Research manuscript in progress. The repo currently contains an outline and supporting research sections; no verified full IEEE paper. Do not claim novel deep unfolding, clinically faithful volumetric anatomical reconstruction, physical optical experiments or real-time capability.
+
+1. **Introduction:** Phase-only multiplane CGH inverse problem; separate simulated display targets derived from MRI from optical measurement of brain tissue.
+2. **Related work:** Band-limited angular spectrum, neural holography and learned 3D holography; assess external methods on comparable protocols before superiority claims.
+3. **Optical model:** Scalar diffraction, 128×128 resolution, wavelength 532 nm, pitch 3.74 µm, propagation depths 4/6/8 mm, phase-only uniform amplitude and current periodic-grid FFT transfer filter.
+4. **Methods:** Frozen PhaseCNN predictor, Adam physics-based refinement with intensity-only and edge-aware (alpha 0.1) objectives. Explicitly account for target-specific optimization compute.
+5. **Acquired dataset:** 581 acquired IXI T1 volumes; 400/88/93 train/validation/nominal test. Slice-derived optical display intensity targets at 0.35/0.50/0.65 fractional positions. No synthetic MRI. The original training run already accessed the nominal 93-subject test once; it is not untouched.
+6. **Eighty-eight-subject validation:** PhaseCNN MSE 0.703987 to 20-step hybrid 0.429082; intended target correlation win 264/264 does not equal measured physical axial isolation.
+7. **Structural-fidelity tradeoff:** Edge-aware refinement improves gradient magnitude correlation on 264/264 planes but increases mean intensity MSE by 1.23%; inner anatomical detail and speckle artifacts remain problematic.
+8. **Three-subject convergence:** IXI-002, IXI-337, IXI-373; intensity-only mean MSE 0.663254 at 20 steps, 0.506983 at 40, 0.408907 at 80. Intensities are synthetic **optical propagation outputs** generated using real MRI targets; they are not synthetic MRI data.
+9. **Sampling audit:** Frequency bins retained at 4/6/8 mm 69.8792/30.7678/17.1448 percent. These describe numerical filtering, not physical optical efficiency. Forward-model sensitivity experiment: legacy vs 2x/4x padded band-limited ASM using identical 80-step legacy-optimized phases; unfiltered 2x is an alias-prone control. Results pending.
+10. **Limits:** Threshold-derived region masks are not clinical segmentations. No measured holograms, SLM calibration, optical bench, physical brain tissue optical field, clinically validated display, or 3D axial-resolution demonstration.
+11. **Next validation gates:** Run padded comparison on validation subjects; inspect numerical boundary artifacts; compare reoptimized systems only with matched compute; obtain independent acquired MRI evaluation for final unbiased results.
+12. **Discussion and conclusion:** Bound all claims to simulated multi-plane CGH targeting acquired MRI-derived images.
+
+## Research records
+
+- [Three-subject convergence and numerical sampling audit](validation_convergence_and_sampling_audit.md).
+- [Padded angular-spectrum experiment](../experiments/compare_padded_propagation.py).
+- Prior 88-subject validation results are under `results/`.
+
+**Publication gate:** No high-fidelity volumetric, clinically relevant, optical hardware, real-time or novelty claims without corresponding direct evidence.
