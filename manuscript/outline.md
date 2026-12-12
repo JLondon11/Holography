@@ -15,7 +15,7 @@
 9. **Sampling audit:** Frequency bins retained at 4/6/8 mm 69.8792/30.7678/17.1448 percent. These describe numerical filtering, not physical optical efficiency. Forward-model sensitivity experiment: legacy vs 2x/4x padded band-limited ASM using identical 80-step legacy-optimized phases; unfiltered 2x is an alias-prone control. Pilot completed: evaluation of legacy-optimized phase masks under padded operators increases MSE substantially, but this is **cross-model sensitivity, not a fair separately optimized method comparison**; 2× and 4× padded outputs are nearly identical. See the pilot results record.
 10. **Limits:** Threshold-derived region masks are not clinical segmentations. No measured holograms, SLM calibration, optical bench, physical brain tissue optical field, clinically validated display, or 3D axial-resolution demonstration.
 11. **Matched propagation pilot (completed, n=3):** Independently optimized 80-step phase masks yield depth-averaged simulated MSE of 0.408907 (legacy), 0.482955 (2× padding), and 0.482261 (4× padding). CPU optimizer times per subject (excluding CNN) are 0.443/0.778/2.760 s. This is within-simulator performance only; the CNN initialization was trained with the legacy operator, and padding does not imply physical validity.
-12. **Next validation gates:** Investigate initialization bias, matched runtime, external operator correctness and boundary effects; extend to 88 acquired-MRI validation subjects and then obtain an independent acquired MRI cohort for final unbiased testing.
+12. **Next validation gates (implemented, not yet executed):** Independent NumPy-vs-Torch discrete propagation checks and analytic consistency tests; frozen PhaseCNN vs seeded random phase initialization ablations for legacy, 2× and 4× padded operators at 80/160 iterations, with matched MSE and reported CPU time. Follow with independent physical optics references and boundary/aberration analysis. Extend to 88 acquired-MRI validation subjects, then obtain an independent acquired MRI cohort for final unbiased testing.
 13. **Discussion and conclusion:** Bound all claims to simulated multi-plane CGH targeting acquired MRI-derived images.
 
 ## Research records
@@ -25,6 +25,6 @@
 - [Padded-propagation pilot findings](padded_propagation_pilot_results_2026-12-11.md).
 - [Matched per-propagator optimization experiment](../experiments/compare_matched_propagator_optimization.py).
 - [Matched per-propagator optimization pilot results](matched_propagation_optimization_results_2026-12-11.md).
-- Prior 88-subject validation results are under `results/`.
+- [Numerical optics verification and initialization protocol](numerical_physics_and_initialization_protocol.md).\n- [Discrete propagation unit checks](../tests/test_optical_propagation_reference.py).\n- [Initialization-bias ablation implementation](../experiments/evaluate_initialization_bias.py).\n- Prior 88-subject validation results are under `results/`.
 
 **Publication gate:** No high-fidelity volumetric, clinically relevant, optical hardware, real-time or novelty claims without corresponding direct evidence.
